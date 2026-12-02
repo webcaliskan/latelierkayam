@@ -15,11 +15,11 @@ export default function MentionsLegalesPage() {
       <p>
         {SITE.name}, entreprise individuelle de [NOM PRÉNOM]
         <br />
-        SIRET : [À COMPLÉTER]
+        SIREN : 104183447
         <br />
         Adresse : [À COMPLÉTER], {SITE.postalCode} {SITE.city}
         <br />
-        Contact : par message privé Instagram @{SITE.instagramHandle} ou [ADRESSE E-MAIL]
+        Contact : par message privé Instagram @{SITE.instagramHandle} ou <a href={`mailto:${SITE.contactEmail}`} className="underline underline-offset-4">{SITE.contactEmail}</a>
       </p>
 
       <h2>Directrice de la publication</h2>

@@ -15,7 +15,7 @@ export default function ConfidentialitePage() {
       <h2>Responsable du traitement</h2>
       <p>
         {SITE.name}, [NOM ET PRÉNOM DE LA RESPONSABLE], {SITE.city}. Contact : @{SITE.instagramHandle} sur Instagram
-        ou [ADRESSE E-MAIL PROFESSIONNELLE À COMPLÉTER].
+        ou <a href={`mailto:${SITE.contactEmail}`} className="underline underline-offset-4">{SITE.contactEmail}</a>.
       </p>
 
       <h2>Données et finalités</h2>
@@ -63,8 +63,9 @@ export default function ConfidentialitePage() {
       <h2>Vos droits et réclamation</h2>
       <p>
         Selon les conditions prévues par le RGPD, vous pouvez demander l&apos;accès, la rectification, l&apos;effacement,
-        la limitation ou l&apos;opposition au traitement de vos données. Écrivez à [ADRESSE E-MAIL PROFESSIONNELLE À
-        COMPLÉTER]. Vous pouvez également adresser une réclamation à la CNIL : www.cnil.fr.
+        la limitation ou l&apos;opposition au traitement de vos données. Écrivez à{" "}
+        <a href={`mailto:${SITE.contactEmail}`} className="underline underline-offset-4">{SITE.contactEmail}</a>.
+        Vous pouvez également adresser une réclamation à la CNIL : www.cnil.fr.
       </p>
       <p className="mt-8 text-sm">Dernière mise à jour : 2 décembre 2026.</p>
     </article>

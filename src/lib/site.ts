@@ -9,6 +9,7 @@ export const SITE = {
   instagramHandle: "latelierkayam",
   instagramUrl: "https://www.instagram.com/latelierkayam/",
   instagramDmUrl: "https://ig.me/m/latelierkayam",
+  contactEmail: "latelierkayam@gmail.com",
   city: "Andrézieux-Bouthéon",
   postalCode: "42160",
   region: "Loire",

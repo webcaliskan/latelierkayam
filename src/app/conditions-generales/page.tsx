@@ -17,8 +17,8 @@ export default function ConditionsGeneralesPage() {
       <h2>Éditeur du site</h2>
       <p>
         Le site {SITE.url} est édité par {SITE.name}, [NOM ET PRÉNOM], [STATUT JURIDIQUE],
-        immatriculée sous le numéro SIRET [À COMPLÉTER], domiciliée [ADRESSE PROFESSIONNELLE À COMPLÉTER],
-        {" "}{SITE.postalCode} {SITE.city}. Contact : [ADRESSE E-MAIL PROFESSIONNELLE À COMPLÉTER].
+        immatriculée sous le numéro SIREN 104183447, domiciliée [ADRESSE PROFESSIONNELLE À COMPLÉTER],
+        {" "}{SITE.postalCode} {SITE.city}. Contact : <a href={`mailto:${SITE.contactEmail}`} className="underline underline-offset-4">{SITE.contactEmail}</a>.
       </p>
 
       <h2>Objet et accès au site</h2>
