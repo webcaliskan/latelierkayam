@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type ChangeEvent, type FormEvent } from "react";
+import { FirebaseError } from "firebase/app";
 import { createProduct, deleteImages, updateProduct, uploadProductImage } from "@/lib/admin";
 import { CATEGORIES, STATUS_LABELS, UNIVERSES, type Universe } from "@/lib/catalog";
 import type { Product, ProductInput, ProductStatus } from "@/lib/types";
@@ -13,6 +14,18 @@ const MAX_FILE_SIZE = 15 * 1024 * 1024;
 
 function uploadErrorMessage(err: unknown): string {
   return err instanceof Error ? err.message : "erreur inconnue.";
+}
+
+function saveErrorMessage(err: unknown): string {
+  const code = err instanceof FirebaseError ? err.code : "";
+  if (code === "database/permission-denied") {
+    return "Firebase refuse l'écriture (database/permission-denied). Vérifiez les règles publiées et le nœud atelier-kayam/admins/<UID> = true.";
+  }
+  if (code === "auth/network-request-failed" || code === "database/network-error") {
+    return "Connexion à Firebase impossible. Vérifiez le réseau et réessayez.";
+  }
+  if (code) return `Échec Firebase (${code}). Vérifiez la configuration de la base et réessayez.`;
+  return err instanceof Error ? `Échec de l'enregistrement : ${err.message}` : "Échec de l'enregistrement. Réessayez.";
 }
 
 const EMPTY: ProductInput = {
@@ -108,8 +121,9 @@ export function ProductForm({ product }: { product?: Product }) {
         await createProduct(data);
       }
       router.push("/admin");
-    } catch {
-      setError("L'enregistrement a échoué. Vérifiez les champs et votre connexion.");
+    } catch (err) {
+      console.error("[admin] Product save failed:", err);
+      setError(saveErrorMessage(err));
       setSaving(false);
     }
   };
