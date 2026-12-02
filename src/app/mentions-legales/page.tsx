@@ -13,17 +13,15 @@ export default function MentionsLegalesPage() {
 
       <h2>Éditeur du site</h2>
       <p>
-        {SITE.name}, entreprise individuelle de [NOM PRÉNOM]
+        {SITE.name}, Meryem Eryuruk, entrepreneur individuel
         <br />
         SIREN : 104183447
-        <br />
-        Adresse : [À COMPLÉTER], {SITE.postalCode} {SITE.city}
         <br />
         Contact : par message privé Instagram @{SITE.instagramHandle} ou <a href={`mailto:${SITE.contactEmail}`} className="underline underline-offset-4">{SITE.contactEmail}</a>
       </p>
 
       <h2>Directrice de la publication</h2>
-      <p>[NOM PRÉNOM]</p>
+      <p>Meryem Eryuruk</p>
 
       <h2>Hébergement</h2>
       <p>

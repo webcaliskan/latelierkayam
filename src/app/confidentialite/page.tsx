@@ -14,7 +14,7 @@ export default function ConfidentialitePage() {
 
       <h2>Responsable du traitement</h2>
       <p>
-        {SITE.name}, [NOM ET PRÉNOM DE LA RESPONSABLE], {SITE.city}. Contact : @{SITE.instagramHandle} sur Instagram
+        Meryem Eryuruk, {SITE.city}. Contact : @{SITE.instagramHandle} sur Instagram
         ou <a href={`mailto:${SITE.contactEmail}`} className="underline underline-offset-4">{SITE.contactEmail}</a>.
       </p>
 
