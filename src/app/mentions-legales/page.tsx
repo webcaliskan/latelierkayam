@@ -25,9 +25,9 @@ export default function MentionsLegalesPage() {
 
       <h2>Hébergement</h2>
       <p>
-        [NOM DE L&apos;HÉBERGEUR, ex. Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis]
+        Site hébergé par Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.
         <br />
-        Données et images : Google Firebase (Google Ireland Ltd, Gordon House, Barrow Street, Dublin 4, Irlande).
+        Base de données et mesure d&apos;audience : Google Firebase. Images : Cloudflare R2.
       </p>
 
       <h2>Propriété intellectuelle</h2>
