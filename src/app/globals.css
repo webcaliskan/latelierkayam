@@ -78,7 +78,7 @@
   }
 
   .input {
-    @apply w-full border border-sand bg-white px-3 py-2.5 text-ink placeholder:text-stone/60 focus:border-gold-deep focus:outline-none;
+    @apply w-full border border-sand bg-white px-3 py-2.5 text-ink placeholder:text-stone focus:border-gold-deep focus:outline-none;
   }
 
   .label {

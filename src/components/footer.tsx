@@ -22,6 +22,7 @@ export function Footer() {
           <ul className="space-y-2 text-sm">
             <li><Link href="/catalogue" className="hover:text-gold-deep">Toutes les créations</Link></li>
             <li><Link href="/infos" className="hover:text-gold-deep">Infos pratiques &amp; FAQ</Link></li>
+            <li><Link href="/conditions-generales" className="hover:text-gold-deep">Conditions générales</Link></li>
             <li><Link href="/mentions-legales" className="hover:text-gold-deep">Mentions légales</Link></li>
             <li><Link href="/confidentialite" className="hover:text-gold-deep">Confidentialité</Link></li>
           </ul>

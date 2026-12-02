@@ -1,9 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { InstagramIcon } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
 import { ProductCard } from "@/components/product-card";
-import { categoryUniverse } from "@/lib/catalog";
+import { categoryLabel, categoryUniverse } from "@/lib/catalog";
 import { fetchProducts } from "@/lib/products-server";
 import { SITE } from "@/lib/site";
 
@@ -14,7 +13,8 @@ export default async function HomePage() {
   const available = products.filter((p) => p.status !== "sold");
   const newest = [...available].sort((a, b) => b.createdAt - a.createdAt).slice(0, 4);
   const favorites = available.filter((p) => p.featured).slice(0, 4);
-  const heroImage = (favorites[0] ?? newest[0])?.images[0];
+  const heroProduct = favorites[0] ?? newest[0];
+  const heroImage = heroProduct?.images[0];
   const universeImage = (universe: string) =>
     products.find((p) => p.images[0] && categoryUniverse(p.category) === universe)?.images[0];
 
@@ -54,14 +54,18 @@ export default async function HomePage() {
           </p>
           <div className="mt-9 flex flex-wrap gap-4">
             <Link href="/catalogue" className="btn-primary">Découvrir les créations</Link>
-            <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer" className="btn-outline">
-              <InstagramIcon /> Suivre sur Instagram
-            </a>
           </div>
         </div>
         <div className="animate-fade-in relative aspect-[4/5] overflow-hidden bg-cream">
           {heroImage ? (
-            <Image src={heroImage} alt="Création de L'Atelier Kayam" fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+            <Image
+              src={heroImage}
+              alt={`${heroProduct.title}, ${categoryLabel(heroProduct.category).toLowerCase()} fait main par L'Atelier Kayam`}
+              fill
+              priority
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+            />
           ) : (
             <div className="flex h-full items-center justify-center">
               <span className="font-serif text-6xl italic text-gold">Kayam</span>
@@ -142,12 +146,8 @@ export default async function HomePage() {
             pièce unique.
           </p>
           <p className="mt-4 leading-relaxed text-stone">
-            Une question, une envie de personnalisation ? Écrivez-moi directement sur Instagram, je vous réponds
-            avec plaisir.
+            Retrouvez les coulisses de l&apos;atelier et les nouvelles créations sur Instagram : @{SITE.instagramHandle}.
           </p>
-          <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer" className="btn-primary mt-9">
-            <InstagramIcon /> @{SITE.instagramHandle}
-          </a>
         </div>
       </section>
     </>

@@ -20,6 +20,9 @@ const error = (message: string, status: number) => NextResponse.json({ error: me
 export async function POST(request: Request) {
   if (!(await verifyAdmin(request))) return error("Accès refusé", 401);
 
+  const contentLength = Number(request.headers.get("content-length"));
+  if (Number.isFinite(contentLength) && contentLength > MAX_BYTES) return error("Image trop volumineuse (5 Mo max.)", 413);
+
   const type = TYPES[request.headers.get("content-type")?.split(";")[0].trim() ?? ""];
   if (!type) return error("Format d'image non pris en charge", 415);
 

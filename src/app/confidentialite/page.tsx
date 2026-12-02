@@ -10,39 +10,63 @@ export const metadata: Metadata = {
 export default function ConfidentialitePage() {
   return (
     <article className="container-page max-w-3xl py-12 sm:py-16 [&_h2]:mt-10 [&_h2]:text-2xl [&_li]:leading-relaxed [&_li]:text-stone [&_p]:mt-3 [&_p]:leading-relaxed [&_p]:text-stone [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5">
-      <h1 className="text-5xl">Politique de confidentialité</h1>
+      <h1 className="text-5xl">Confidentialité &amp; cookies</h1>
 
       <h2>Responsable du traitement</h2>
-      <p>{SITE.name}, [NOM PRÉNOM], {SITE.city}. Contact : @{SITE.instagramHandle} sur Instagram ou [ADRESSE E-MAIL].</p>
+      <p>
+        {SITE.name}, [NOM ET PRÉNOM DE LA RESPONSABLE], {SITE.city}. Contact : @{SITE.instagramHandle} sur Instagram
+        ou [ADRESSE E-MAIL PROFESSIONNELLE À COMPLÉTER].
+      </p>
 
-      <h2>Données collectées</h2>
-      <p>Le site ne propose ni compte client, ni formulaire, ni paiement. Les seules données traitées sont :</p>
+      <h2>Données et finalités</h2>
+      <p>Le site ne propose ni compte client, ni formulaire de contact, ni paiement en ligne.</p>
       <ul>
         <li>
-          <strong>Mesure d&apos;audience</strong> (Google Analytics for Firebase), uniquement si vous l&apos;acceptez :
-          pages consultées, clics sur les boutons de commande, type d&apos;appareil, données de navigation
-          pseudonymisées. Conservation : 14 mois maximum.
+          <strong>Mesure d&apos;audience</strong> (Google Analytics for Firebase) : pages consultées et clics sur les
+          commandes Instagram, uniquement après votre consentement. Les événements servent à mesurer la fréquentation
+          et l&apos;intérêt pour les créations.
         </li>
         <li>
-          <strong>Échanges sur Instagram</strong> : quand vous commandez, la conversation se déroule sur Instagram,
-          dont la politique de confidentialité s&apos;applique (Meta Platforms Ireland Ltd).
+          <strong>Images des produits</strong> : hébergées par Cloudflare R2 pour afficher le catalogue.
+        </li>
+        <li>
+          <strong>Commandes et demandes</strong> : les échanges se déroulent dans Instagram Direct. Meta Platforms
+          Ireland Ltd traite alors les données selon sa propre politique de confidentialité.
         </li>
       </ul>
 
+      <h2>Base légale et prestataires</h2>
+      <p>
+        La mesure d&apos;audience repose sur votre consentement, que vous pouvez retirer à tout moment. L&apos;hébergement
+        du site et des images est nécessaire à la fourniture du service. Les prestataires techniques sont Vercel
+        (hébergement), Google Firebase (base de données et mesure d&apos;audience) et Cloudflare (images). Selon leur
+        configuration, certains prestataires peuvent traiter des données hors de l&apos;Espace économique européen avec
+        les garanties prévues par la réglementation.
+      </p>
+
       <h2>Cookies</h2>
       <p>
-        Un choix est mémorisé dans votre navigateur (stockage local) pour ne plus vous redemander votre
-        consentement. Les cookies de mesure d&apos;audience ne sont déposés qu&apos;après acceptation.
+        Votre choix est mémorisé dans le stockage local du navigateur. Les outils de mesure d&apos;audience ne sont
+        initialisés qu&apos;après acceptation. Les données de commande échangées dans Instagram restent gérées par Meta.
       </p>
       <div className="mt-5">
         <ConsentReset />
       </div>
 
-      <h2>Vos droits</h2>
+      <h2>Durée de conservation</h2>
       <p>
-        Vous disposez d&apos;un droit d&apos;accès, de rectification, d&apos;effacement et d&apos;opposition. Pour
-        les exercer, contactez-nous. Vous pouvez aussi saisir la CNIL (www.cnil.fr).
+        Le choix de consentement est conservé dans votre navigateur jusqu&apos;à sa suppression ou sa modification.
+        Les données analytiques suivent la durée de conservation configurée dans Firebase Analytics. Les échanges
+        Instagram sont conservés selon les paramètres et la politique de Meta.
       </p>
+
+      <h2>Vos droits et réclamation</h2>
+      <p>
+        Selon les conditions prévues par le RGPD, vous pouvez demander l&apos;accès, la rectification, l&apos;effacement,
+        la limitation ou l&apos;opposition au traitement de vos données. Écrivez à [ADRESSE E-MAIL PROFESSIONNELLE À
+        COMPLÉTER]. Vous pouvez également adresser une réclamation à la CNIL : www.cnil.fr.
+      </p>
+      <p className="mt-8 text-sm">Dernière mise à jour : 2 décembre 2026.</p>
     </article>
   );
 }

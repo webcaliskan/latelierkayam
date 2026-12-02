@@ -68,12 +68,20 @@ export function ProductForm({ product }: { product?: Product }) {
     setValues((v) => ({ ...v, [key]: value }));
 
   const onFiles = async (e: ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(e.target.files ?? []).filter((f) => f.type.startsWith("image/") && f.size <= MAX_FILE_SIZE);
+    const selected = Array.from(e.target.files ?? []);
     e.target.value = "";
     const slots = MAX_IMAGES - values.images.length;
-    if (slots <= 0) return;
-    setError(null);
-    setUploading((n) => n + Math.min(files.length, slots));
+    const valid = selected.filter((file) => file.type.startsWith("image/") && file.size <= MAX_FILE_SIZE);
+    const rejected = selected.length - valid.length;
+    const files = valid.slice(0, Math.max(0, slots));
+    const excess = valid.length - files.length;
+    const notices = [
+      rejected > 0 ? `${rejected} fichier(s) ignoré(s) : choisissez une image de moins de 15 Mo.` : "",
+      excess > 0 || slots <= 0 ? `Maximum ${MAX_IMAGES} photos par création.` : "",
+    ].filter(Boolean);
+    setError(notices.length ? notices.join(" ") : null);
+    if (files.length === 0) return;
+    setUploading((n) => n + files.length);
     await Promise.all(
       files.slice(0, slots).map(async (file) => {
         try {
@@ -101,6 +109,8 @@ export function ProductForm({ product }: { product?: Product }) {
     const price = Number(priceText.replace(",", "."));
     if (!values.title.trim()) return setError("Le nom est obligatoire.");
     if (!Number.isFinite(price) || price < 0 || price > 10000) return setError("Prix invalide.");
+    if (!CATEGORIES.some((category) => category.slug === values.category)) return setError("Choisissez une catégorie valide.");
+    if (values.images.length > MAX_IMAGES) return setError(`Maximum ${MAX_IMAGES} photos par création.`);
 
     const data: ProductInput = {
       ...values,
@@ -144,7 +154,8 @@ export function ProductForm({ product }: { product?: Product }) {
 
         <div>
           <label htmlFor="price" className="label">Prix (€) *</label>
-          <input id="price" required inputMode="decimal" className="input" placeholder="25" value={priceText} onChange={(e) => setPriceText(e.target.value)} />
+                <input id="price" required inputMode="decimal" aria-describedby="price-help" className="input" placeholder="25" value={priceText} onChange={(e) => setPriceText(e.target.value)} />
+                <p id="price-help" className="mt-1 text-xs text-stone">Montant entre 0 € et 10 000 €, avec deux décimales maximum.</p>
         </div>
 
         <div>

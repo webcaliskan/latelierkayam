@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { formatPrice } from "@/lib/catalog";
+import { categoryLabel, formatPrice } from "@/lib/catalog";
 import type { Product } from "@/lib/types";
 import { StatusBadge } from "./status-badge";
 
@@ -13,7 +13,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
         {cover ? (
           <Image
             src={cover}
-            alt={product.title}
+            alt={`${product.title}, ${categoryLabel(product.category).toLowerCase()} faits main par L'Atelier Kayam`}
             fill
             sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
             priority={priority}

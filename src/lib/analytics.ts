@@ -14,7 +14,21 @@ export function getConsent(): Consent | null {
 export function setConsent(value: Consent | null) {
   if (value) window.localStorage.setItem(CONSENT_KEY, value);
   else window.localStorage.removeItem(CONSENT_KEY);
-  if (value === "granted") void loadAnalytics();
+  if (value === "granted") {
+    void loadAnalytics().then(async (analytics) => {
+      if (!analytics) return;
+      const { setAnalyticsCollectionEnabled } = await import("firebase/analytics");
+      await setAnalyticsCollectionEnabled(analytics, true);
+    });
+    return;
+  }
+  if (analyticsPromise) {
+    void analyticsPromise.then(async (analytics) => {
+      if (!analytics) return;
+      const { setAnalyticsCollectionEnabled } = await import("firebase/analytics");
+      await setAnalyticsCollectionEnabled(analytics, false);
+    });
+  }
 }
 
 let analyticsPromise: Promise<Analytics | null> | null = null;
