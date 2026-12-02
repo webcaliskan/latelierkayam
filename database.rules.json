@@ -1,0 +1,60 @@
+{
+  "rules": {
+    "atelier-kayam": {
+      ".read": false,
+      ".write": false,
+
+      "admins": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": false
+        }
+      },
+
+      "meta": {
+        "referenceCounter": {
+          ".read": "auth != null && root.child('atelier-kayam').child('admins').child(auth.uid).val() === true",
+          ".write": "auth != null && root.child('atelier-kayam').child('admins').child(auth.uid).val() === true",
+          ".validate": "newData.isNumber() && newData.val() >= 1 && (!data.exists() || newData.val() === data.val() + 1)"
+        }
+      },
+
+      "products": {
+        ".read": true,
+        ".indexOn": ["order", "status", "category", "createdAt", "featured", "reference"],
+
+        "$productId": {
+          ".write": "auth != null && root.child('atelier-kayam').child('admins').child(auth.uid).val() === true",
+          ".validate": "newData.hasChildren(['reference', 'title', 'price', 'category', 'status', 'createdAt', 'updatedAt'])",
+
+          "reference":   { ".validate": "newData.isString() && newData.val().matches(/^KAY-[0-9]{4,6}$/)" },
+          "title":       { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120" },
+          "description": { ".validate": "newData.isString() && newData.val().length <= 3000" },
+          "price":       { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000" },
+          "category":    { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60" },
+          "materials":   { ".validate": "newData.isString() && newData.val().length <= 300" },
+          "dimensions":  { ".validate": "newData.isString() && newData.val().length <= 120" },
+          "featured":    { ".validate": "newData.isBoolean()" },
+          "unique":      { ".validate": "newData.isBoolean()" },
+          "order":       { ".validate": "newData.isNumber()" },
+          "status":      { ".validate": "newData.val() === 'available' || newData.val() === 'reserved' || newData.val() === 'sold'" },
+
+          "images": {
+            "$i": {
+              ".validate": "newData.isString() && newData.val().length <= 1000 && newData.val().beginsWith('https://pub-47e030fb4d1d4c17910e8cea7bd2e652.r2.dev/products/')"
+            }
+          },
+
+          "createdAt": {
+            ".validate": "newData.isNumber() && newData.val() <= now && (!data.exists() || newData.val() === data.val())"
+          },
+          "updatedAt": {
+            ".validate": "newData.isNumber() && newData.val() <= now"
+          },
+
+          "$other": { ".validate": false }
+        }
+      }
+    }
+  }
+}
