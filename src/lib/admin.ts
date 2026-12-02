@@ -13,9 +13,15 @@ import { DB_ROOT } from "./site";
 import type { ProductInput } from "./types";
 
 async function nextReference(): Promise<string> {
-  const result = await runTransaction(ref(getDb(), `${DB_ROOT}/meta/referenceCounter`), (current) =>
-    typeof current === "number" ? current + 1 : 1,
-  );
+  let result;
+  try {
+    result = await runTransaction(ref(getDb(), `${DB_ROOT}/meta/referenceCounter`), (current) =>
+      typeof current === "number" ? current + 1 : 1,
+    );
+  } catch (err) {
+    const detail = err instanceof Error ? err.message : "Permission refusée";
+    throw new Error(`Compteur de références refusé : ${detail}`);
+  }
   const value = result.snapshot.val() as number;
   return `KAY-${String(value).padStart(4, "0")}`;
 }
@@ -23,14 +29,19 @@ async function nextReference(): Promise<string> {
 export async function createProduct(input: ProductInput): Promise<string> {
   const reference = await nextReference();
   const newRef = push(ref(getDb(), `${DB_ROOT}/products`));
-  await set(newRef, {
-    ...input,
-    reference,
-    // Negative timestamp puts new products first by default.
-    order: -Date.now(),
-    createdAt: serverTimestamp(),
-    updatedAt: serverTimestamp(),
-  });
+  try {
+    await set(newRef, {
+      ...input,
+      reference,
+      // Negative timestamp puts new products first by default.
+      order: -Date.now(),
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    });
+  } catch (err) {
+    const detail = err instanceof Error ? err.message : "Permission refusée";
+    throw new Error(`Écriture du produit refusée : ${detail}`);
+  }
   return newRef.key as string;
 }
 
