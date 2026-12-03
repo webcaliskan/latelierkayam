@@ -2,7 +2,7 @@ export const DB_ROOT = "atelier-kayam";
 
 export const SITE = {
   name: "L'Atelier Kayam",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://latelier-kayam.com").replace(/\/$/, ""),
   tagline: "Créés à la main dans la Loire",
   description:
     "Bijoux et accessoires faits main à Andrézieux-Bouthéon, dans la Loire. Pièces uniques à commander par message privé sur Instagram.",
