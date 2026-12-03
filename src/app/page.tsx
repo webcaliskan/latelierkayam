@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
 import { ProductCard } from "@/components/product-card";
-import { categoryLabel, categoryUniverse } from "@/lib/catalog";
+import { categoryUniverse } from "@/lib/catalog";
 import { fetchProducts } from "@/lib/products-server";
 import { SITE } from "@/lib/site";
 
@@ -56,23 +56,21 @@ export default async function HomePage() {
             <Link href="/catalogue" className="btn-primary">Découvrir les créations</Link>
           </div>
         </div>
-        <div className="animate-fade-in relative aspect-[4/5] overflow-hidden bg-cream">
-          {heroImage ? (
-            <Image
-              src={heroImage}
-              alt={`${heroProduct.title}, ${categoryLabel(heroProduct.category).toLowerCase()} fait main par L'Atelier Kayam`}
-              fill
-              priority
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover"
-            />
-          ) : (
-            <div className="flex h-full items-center justify-center">
-              <span className="font-serif text-6xl italic text-gold">Kayam</span>
-            </div>
-          )}
+        <Link
+          href="/catalogue"
+          aria-label="Découvrir les produits de L'Atelier Kayam"
+          className="animate-fade-in group relative block aspect-[4/5] overflow-hidden bg-cream"
+        >
+          <Image
+            src="/collection.jpeg"
+            alt="Collection de bracelets, automne 2026, par L'Atelier Kayam"
+            fill
+            priority
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
+          />
           <div className="pointer-events-none absolute inset-4 border border-ivory/70" aria-hidden="true" />
-        </div>
+        </Link>
       </section>
 
       {/* Universes */}
