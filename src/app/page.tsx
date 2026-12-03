@@ -17,6 +17,10 @@ export default async function HomePage() {
   const heroImage = heroProduct?.images[0];
   const universeImage = (universe: string) =>
     products.find((p) => p.images[0] && categoryUniverse(p.category) === universe)?.images[0];
+  const universes = [
+    { slug: "bijoux", label: "Bijoux", text: "Colliers, boucles d'oreilles, bracelets, bagues" },
+    { slug: "accessoires", label: "Accessoires", text: "Sacs, pochettes, chouchous" },
+  ].filter((universe) => products.some((product) => categoryUniverse(product.category) === universe.slug));
 
   return (
     <>
@@ -61,14 +65,16 @@ export default async function HomePage() {
           aria-label="Découvrir les produits de L'Atelier Kayam"
           className="animate-fade-in group relative block aspect-[4/5] overflow-hidden bg-cream"
         >
-          <Image
-            src="/collection.jpeg"
-            alt="Collection de bracelets, automne 2026, par L'Atelier Kayam"
-            fill
-            priority
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
-          />
+          <div className="absolute inset-4 overflow-hidden">
+            <Image
+              src="/collection.jpeg"
+              alt="Collection de bracelets, automne 2026, par L'Atelier Kayam"
+              fill
+              priority
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+          </div>
           <div className="pointer-events-none absolute inset-4 border border-ivory/70" aria-hidden="true" />
         </Link>
       </section>
@@ -77,10 +83,7 @@ export default async function HomePage() {
       <section className="container-page py-10" aria-labelledby="univers-title">
         <h2 id="univers-title" className="sr-only">Nos univers</h2>
         <div className="grid gap-4 sm:grid-cols-2">
-          {[
-            { slug: "bijoux", label: "Bijoux", text: "Colliers, boucles d'oreilles, bracelets, bagues" },
-            { slug: "accessoires", label: "Accessoires", text: "Sacs, pochettes, chouchous" },
-          ].map((u) => {
+          {universes.map((u) => {
             const img = universeImage(u.slug);
             return (
               <Link key={u.slug} href={`/catalogue?univers=${u.slug}`} className="group relative block aspect-[3/2] overflow-hidden bg-cream">
