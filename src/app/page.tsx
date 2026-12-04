@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
 import { ProductCard } from "@/components/product-card";
+import { UniverseCarousel } from "@/components/universe-carousel";
 import { categoryUniverse } from "@/lib/catalog";
 import { fetchProducts } from "@/lib/products-server";
 import { SITE } from "@/lib/site";
@@ -20,7 +20,9 @@ export default async function HomePage() {
   const universes = [
     { slug: "bijoux", label: "Bijoux", text: "Colliers, boucles d'oreilles, bracelets, bagues" },
     { slug: "accessoires", label: "Accessoires", text: "Sacs, pochettes, chouchous" },
-  ].filter((universe) => products.some((product) => categoryUniverse(product.category) === universe.slug));
+  ]
+    .filter((universe) => products.some((product) => categoryUniverse(product.category) === universe.slug))
+    .map((universe) => ({ ...universe, image: universeImage(universe.slug) }));
 
   return (
     <>
@@ -46,7 +48,7 @@ export default async function HomePage() {
       />
 
       {/* Hero */}
-      <section className="container-page grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-2 lg:gap-16">
+      <section className={`container-page grid items-center gap-10 py-14 sm:py-20 ${universes.length > 0 ? "lg:grid-cols-2 lg:gap-16" : ""}`}>
         <div className="animate-fade-up">
           <p className="eyebrow">Bijoux &amp; accessoires faits main</p>
           <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
@@ -60,45 +62,7 @@ export default async function HomePage() {
             <Link href="/catalogue" className="btn-primary">Découvrir les créations</Link>
           </div>
         </div>
-        <Link
-          href="/catalogue"
-          aria-label="Découvrir les produits de L'Atelier Kayam"
-          className="animate-fade-in group relative block aspect-[4/5] overflow-hidden bg-cream"
-        >
-          <div className="absolute inset-4 overflow-hidden">
-            <Image
-              src="/collection.jpeg"
-              alt="Collection de bracelets, automne 2026, par L'Atelier Kayam"
-              fill
-              priority
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-          </div>
-          <div className="pointer-events-none absolute inset-4 border border-ivory/70" aria-hidden="true" />
-        </Link>
-      </section>
-
-      {/* Universes */}
-      <section className="container-page py-10" aria-labelledby="univers-title">
-        <h2 id="univers-title" className="sr-only">Nos univers</h2>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {universes.map((u) => {
-            const img = universeImage(u.slug);
-            return (
-              <Link key={u.slug} href={`/catalogue?univers=${u.slug}`} className="group relative block aspect-[3/2] overflow-hidden bg-cream">
-                {img && (
-                  <Image src={img} alt="" fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-ink/10 to-transparent" />
-                <div className="absolute bottom-0 p-6 text-ivory">
-                  <p className="font-serif text-4xl">{u.label}</p>
-                  <p className="mt-1 text-sm text-ivory/85">{u.text}</p>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
+        <UniverseCarousel universes={universes} />
       </section>
 
       {newest.length > 0 && (
