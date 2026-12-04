@@ -8,7 +8,7 @@ import { SITE } from "@/lib/site";
 import { InstagramIcon } from "./icons";
 
 const NAV = [
-  { href: "/catalogue", label: "Créations" },
+  { href: "/catalogue", label: "Nos produits" },
   { href: "/#atelier", label: "L'atelier" },
   { href: "/infos", label: "Infos pratiques" },
 ];
