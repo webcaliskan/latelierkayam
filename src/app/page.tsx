@@ -54,7 +54,7 @@ export default async function HomePage() {
           </h1>
           <p className="mt-6 max-w-md leading-relaxed text-stone">
             Chaque bijou, chaque pochette est imaginé et façonné à l&apos;atelier, à {SITE.city}. Des créations
-            élégantes, pensées pour durer et pour vous ressembler.
+            élégantes, pensées pour durer et pour vous ressembler. Nos bijoux sont en acier inoxydable.
           </p>
           <div className="mt-9 flex flex-wrap gap-4">
             <Link href="/catalogue" className="btn-primary">Découvrir les créations</Link>
