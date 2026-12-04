@@ -15,7 +15,7 @@ export function ProductView({ initialProduct }: { initialProduct: Product }) {
     return (
       <div className="py-24 text-center">
         <p className="font-serif text-3xl">Cette création n&apos;est plus en ligne.</p>
-        <Link href="/catalogue" className="btn-outline mt-8">Voir les autres créations</Link>
+        <Link href="/catalogue" className="btn-outline mt-8">Voir les autres produits</Link>
       </div>
     );
   }

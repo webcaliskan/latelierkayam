@@ -6,7 +6,7 @@ import { fetchProducts } from "@/lib/products-server";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Créations : bijoux et accessoires faits main",
+  title: "Nos produits : bijoux et accessoires faits main",
   description:
     "Colliers, boucles d'oreilles, bracelets, bagues, sacs, pochettes et chouchous faits main dans la Loire. À commander par message sur Instagram.",
   alternates: { canonical: "/catalogue" },
@@ -29,7 +29,7 @@ export default async function CataloguePage({ searchParams }: { searchParams: Se
     <div className="container-page py-12 sm:py-16">
       <header className="mb-10 max-w-2xl">
         <p className="eyebrow">Le catalogue</p>
-        <h1 className="mt-3 text-5xl">Les créations</h1>
+        <h1 className="mt-3 text-5xl">Nos produits</h1>
         <p className="mt-4 leading-relaxed text-stone">
           Des pièces faites main, souvent uniques. Un coup de cœur ? Commandez en un clic par message privé sur
           Instagram.

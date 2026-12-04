@@ -75,7 +75,7 @@ export default async function ProductPage({ params }: { params: Params }) {
       <nav aria-label="Fil d'Ariane" className="mb-8 text-sm text-stone">
         <Link href="/" className="hover:text-ink">Accueil</Link>
         <span className="mx-2" aria-hidden="true">/</span>
-        <Link href="/catalogue" className="hover:text-ink">Créations</Link>
+        <Link href="/catalogue" className="hover:text-ink">Nos produits</Link>
         <span className="mx-2" aria-hidden="true">/</span>
         <span aria-current="page" className="text-ink">{product.title}</span>
       </nav>

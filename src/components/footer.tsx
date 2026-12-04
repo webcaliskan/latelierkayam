@@ -20,7 +20,7 @@ export function Footer() {
         <nav aria-label="Liens du pied de page">
           <p className="eyebrow mb-4">Navigation</p>
           <ul className="space-y-2 text-sm">
-            <li><Link href="/catalogue" className="hover:text-gold-deep">Toutes les créations</Link></li>
+            <li><Link href="/catalogue" className="hover:text-gold-deep">Tous nos produits</Link></li>
             <li><Link href="/infos" className="hover:text-gold-deep">Infos pratiques &amp; FAQ</Link></li>
             <li><Link href="/conditions-generales" className="hover:text-gold-deep">Conditions générales</Link></li>
             <li><Link href="/mentions-legales" className="hover:text-gold-deep">Mentions légales</Link></li>
