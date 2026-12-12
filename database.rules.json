@@ -62,6 +62,8 @@
         "$categoryId": {
           ".write": "auth != null && root.child('atelier-kayam').child('admins').child(auth.uid).val() === true && (!data.exists() || !newData.exists() || newData.child('slug').val() === data.child('slug').val())",
           ".validate": "!newData.exists() || (newData.hasChildren(['name', 'slug']) && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 60 && newData.child('slug').val() === $categoryId)",
+          "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60" },
+          "slug": { ".validate": "newData.isString() && newData.val() === $categoryId" },
           "$other": { ".validate": false }
         }
       }
