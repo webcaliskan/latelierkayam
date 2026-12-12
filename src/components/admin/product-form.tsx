@@ -70,6 +70,8 @@ export function ProductForm({ product }: { product?: Product }) {
   const [error, setError] = useState<string | null>(null);
   const [addingCategory, setAddingCategory] = useState(false);
   const [newCategoryName, setNewCategoryName] = useState("");
+  const [creatingCategory, setCreatingCategory] = useState(false);
+  const [categoryError, setCategoryError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!product && !values.category && categories.length > 0) set("category", categories[0].id);
@@ -116,14 +118,20 @@ export function ProductForm({ product }: { product?: Product }) {
   };
 
   const onCreateCategory = async () => {
-    setError(null);
+    const name = newCategoryName.trim();
+    if (!name || creatingCategory) return;
+    setCategoryError(null);
+    setCreatingCategory(true);
     try {
-      const category = await mutateCategory({ action: "create", name: newCategoryName });
+      const category = await mutateCategory({ action: "create", name });
+      if (!category) throw new Error("La catégorie n'a pas été créée.");
       if (category) set("category", category.id);
       setNewCategoryName("");
       setAddingCategory(false);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Création de la catégorie impossible.");
+      setCategoryError(err instanceof Error ? err.message : "Création de la catégorie impossible.");
+    } finally {
+      setCreatingCategory(false);
     }
   };
 
@@ -188,19 +196,22 @@ export function ProductForm({ product }: { product?: Product }) {
             id="category"
             required
             className="input"
-            value={addingCategory ? "__add-category" : values.category}
-            onChange={(e) => {
-              if (e.target.value === "__add-category") setAddingCategory(true);
-              else {
-                setAddingCategory(false);
-                set("category", e.target.value);
-              }
-            }}
+            value={values.category}
+            onChange={(e) => set("category", e.target.value)}
           >
             <option value="" disabled>Choisir une catégorie</option>
             {categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
-            <option value="__add-category">+ Ajouter une catégorie</option>
           </select>
+          <button
+            type="button"
+            className="mt-2 text-sm underline underline-offset-4"
+            onClick={() => {
+              setCategoryError(null);
+              setAddingCategory((value) => !value);
+            }}
+          >
+            {addingCategory ? "Annuler" : "+ Ajouter une catégorie"}
+          </button>
           {addingCategory && (
             <div className="mt-2 flex gap-2">
               <input
@@ -212,9 +223,17 @@ export function ProductForm({ product }: { product?: Product }) {
                 value={newCategoryName}
                 onChange={(e) => setNewCategoryName(e.target.value)}
               />
-              <button type="button" className="btn-outline shrink-0" onClick={() => void onCreateCategory()}>Créer</button>
+              <button
+                type="button"
+                className="btn-outline shrink-0"
+                disabled={creatingCategory || !newCategoryName.trim()}
+                onClick={() => void onCreateCategory()}
+              >
+                {creatingCategory ? "Création…" : "Créer"}
+              </button>
             </div>
           )}
+          {categoryError && <p role="alert" className="mt-2 text-sm text-red-800">{categoryError}</p>}
         </div>
 
         <div>
