@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { COLLECTION_LABELS } from "@/lib/catalog";
 import { useCategories, useProducts } from "@/lib/hooks";
 import type { Category, Product, ProductCollection } from "@/lib/types";
 import { ProductCard } from "./product-card";
@@ -18,22 +19,23 @@ export function CatalogView({
   initialProducts,
   initialCategories,
   initialFilter,
-  collection,
+  initialCollection,
 }: {
   initialProducts: Product[];
   initialCategories: Category[];
   initialFilter: string;
-  collection: ProductCollection;
+  initialCollection: ProductCollection | "all";
 }) {
   const { products } = useProducts(initialProducts);
   const { categories } = useCategories(initialCategories);
   const [filter, setFilter] = useState(initialFilter);
+  const [collectionFilter, setCollectionFilter] = useState(initialCollection);
   const [onlyAvailable, setOnlyAvailable] = useState(false);
   const [sort, setSort] = useState<Sort>("selection");
 
   const visible = useMemo(() => {
     const filtered = products.filter((p) => {
-      if (p.collection !== collection) return false;
+      if (collectionFilter !== "all" && p.collection !== collectionFilter) return false;
       if (onlyAvailable && p.status !== "available") return false;
       return filter === "all" || p.category === filter;
     });
@@ -42,7 +44,13 @@ export function CatalogView({
     if (sort === "price-asc") sorted.sort((a, b) => a.price - b.price);
     if (sort === "price-desc") sorted.sort((a, b) => b.price - a.price);
     return sorted;
-  }, [products, filter, onlyAvailable, sort, collection]);
+  }, [products, filter, collectionFilter, onlyAvailable, sort]);
+
+  const collectionChips: { value: ProductCollection | "all"; label: string }[] = [
+    { value: "all", label: "Toutes" },
+    { value: "notre-selection", label: COLLECTION_LABELS["notre-selection"] },
+    { value: "nos-creations", label: COLLECTION_LABELS["nos-creations"] },
+  ];
 
   const chips: { value: string; label: string }[] = [
     { value: "all", label: "Tout" },
@@ -52,20 +60,37 @@ export function CatalogView({
   return (
     <div>
       <div className="flex flex-col gap-6 border-y border-sand py-5 lg:flex-row lg:items-center lg:justify-between">
-        <div role="group" aria-label="Filtrer par catégorie" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 lg:mx-0 lg:flex-wrap lg:px-0">
-          {chips.map((chip) => (
-            <button
-              key={chip.value}
-              type="button"
-              aria-pressed={filter === chip.value}
-              onClick={() => setFilter(chip.value)}
-              className={`shrink-0 border px-4 py-1.5 text-sm transition-colors ${
-                filter === chip.value ? "border-ink bg-ink text-ivory" : "border-sand hover:border-ink"
-              }`}
-            >
-              {chip.label}
-            </button>
-          ))}
+        <div className="flex min-w-0 flex-col gap-3">
+          <div role="group" aria-label="Filtrer par collection" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 lg:mx-0 lg:flex-wrap lg:px-0">
+            {collectionChips.map((chip) => (
+              <button
+                key={chip.value}
+                type="button"
+                aria-pressed={collectionFilter === chip.value}
+                onClick={() => setCollectionFilter(chip.value)}
+                className={`shrink-0 border px-4 py-1.5 text-sm transition-colors ${
+                  collectionFilter === chip.value ? "border-ink bg-ink text-ivory" : "border-sand hover:border-ink"
+                }`}
+              >
+                {chip.label}
+              </button>
+            ))}
+          </div>
+          <div role="group" aria-label="Filtrer par catégorie" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 lg:mx-0 lg:flex-wrap lg:px-0">
+            {chips.map((chip) => (
+              <button
+                key={chip.value}
+                type="button"
+                aria-pressed={filter === chip.value}
+                onClick={() => setFilter(chip.value)}
+                className={`shrink-0 border px-4 py-1.5 text-sm transition-colors ${
+                  filter === chip.value ? "border-ink bg-ink text-ivory" : "border-sand hover:border-ink"
+                }`}
+              >
+                {chip.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-5">

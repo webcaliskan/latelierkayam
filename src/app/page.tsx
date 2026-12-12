@@ -59,7 +59,7 @@ export default async function HomePage() {
             élégantes, pensées pour durer et pour vous ressembler. Nos bijoux sont en acier inoxydable.
           </p>
           <div className="mt-9 flex flex-wrap gap-4">
-            <Link href="/notre-selection" className="btn-primary">Découvrir notre sélection</Link>
+            <Link href="/notre-selection" className="btn-primary">Découvrir nos produits</Link>
           </div>
         </div>
         <UniverseCarousel universes={universes} />
