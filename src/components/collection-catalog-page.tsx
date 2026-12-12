@@ -10,7 +10,7 @@ export async function CollectionCatalogPage({
   title,
   searchParams,
 }: {
-  collection: ProductCollection;
+  collection: ProductCollection | "all";
   title: string;
   searchParams: SearchParams;
 }) {
@@ -33,7 +33,7 @@ export async function CollectionCatalogPage({
         initialProducts={products}
         initialCategories={categories}
         initialFilter={initialFilter}
-        collection={collection}
+        initialCollection={collection}
       />
     </div>
   );
