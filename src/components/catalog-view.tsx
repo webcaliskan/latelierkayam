@@ -65,37 +65,43 @@ export function CatalogView({
 
   return (
     <div>
-      <div className="flex flex-col gap-6 border-y border-sand py-5 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex min-w-0 flex-col gap-3">
-          <div role="group" aria-label="Filtrer par collection" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 lg:mx-0 lg:flex-wrap lg:px-0">
-            {collectionChips.map((chip) => (
-              <button
-                key={chip.value}
-                type="button"
-                aria-pressed={collectionFilter === chip.value}
-                onClick={() => setCollectionFilter(chip.value)}
-                className={`shrink-0 border px-4 py-1.5 text-sm transition-colors ${
-                  collectionFilter === chip.value ? "border-ink bg-ink text-ivory" : "border-sand hover:border-ink"
-                }`}
-              >
-                {chip.label}
-              </button>
-            ))}
+      <div className="grid gap-5 border-y border-sand py-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-8">
+        <div className="flex min-w-0 flex-col gap-4">
+          <div className="grid min-w-0 gap-2 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-center">
+            <p className="text-xs font-semibold uppercase text-stone">Collection</p>
+            <div role="group" aria-label="Filtrer par collection" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+              {collectionChips.map((chip) => (
+                <button
+                  key={chip.value}
+                  type="button"
+                  aria-pressed={collectionFilter === chip.value}
+                  onClick={() => setCollectionFilter(chip.value)}
+                  className={`min-h-10 shrink-0 border px-4 py-1.5 text-sm transition-colors ${
+                    collectionFilter === chip.value ? "border-ink bg-ink text-ivory" : "border-sand hover:border-ink hover:bg-cream"
+                  }`}
+                >
+                  {chip.label}
+                </button>
+              ))}
+            </div>
           </div>
-          <div role="group" aria-label="Filtrer par univers ou catégorie" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 lg:mx-0 lg:flex-wrap lg:px-0">
-            {chips.map((chip) => (
-              <button
-                key={chip.value}
-                type="button"
-                aria-pressed={filter === chip.value}
-                onClick={() => setFilter(chip.value)}
-                className={`shrink-0 border px-4 py-1.5 text-sm transition-colors ${
-                  filter === chip.value ? "border-ink bg-ink text-ivory" : "border-sand hover:border-ink"
-                }`}
-              >
-                {chip.label}
-              </button>
-            ))}
+          <div className="grid min-w-0 gap-2 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-center">
+            <p className="text-xs font-semibold uppercase text-stone">Type de produit</p>
+            <div role="group" aria-label="Filtrer par univers ou catégorie" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+              {chips.map((chip) => (
+                <button
+                  key={chip.value}
+                  type="button"
+                  aria-pressed={filter === chip.value}
+                  onClick={() => setFilter(chip.value)}
+                  className={`min-h-9 shrink-0 border px-3 py-1 text-sm transition-colors ${
+                    filter === chip.value ? "border-gold-deep bg-cream text-ink" : "border-transparent hover:border-sand hover:bg-cream"
+                  }`}
+                >
+                  {chip.label}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
