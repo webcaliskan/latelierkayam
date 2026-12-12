@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { COLLECTION_LABELS } from "@/lib/catalog";
+import { categoryUniverse, CATEGORIES, COLLECTION_LABELS, UNIVERSES, type Universe } from "@/lib/catalog";
 import { useCategories, useProducts } from "@/lib/hooks";
 import type { Category, Product, ProductCollection } from "@/lib/types";
 import { ProductCard } from "./product-card";
@@ -37,6 +37,7 @@ export function CatalogView({
     const filtered = products.filter((p) => {
       if (collectionFilter !== "all" && p.collection !== collectionFilter) return false;
       if (onlyAvailable && p.status !== "available") return false;
+      if (filter.startsWith("u:")) return categoryUniverse(p.category) === filter.slice(2);
       return filter === "all" || p.category === filter;
     });
     const sorted = [...filtered];
@@ -52,9 +53,14 @@ export function CatalogView({
     { value: "nos-creations", label: COLLECTION_LABELS["nos-creations"] },
   ];
 
+  const categoryOptions = categories.length > 0
+    ? categories.map((category) => ({ value: category.id, label: category.name }))
+    : CATEGORIES.map((category) => ({ value: category.slug, label: category.label }));
+
   const chips: { value: string; label: string }[] = [
     { value: "all", label: "Tout" },
-    ...categories.map((category) => ({ value: category.id, label: category.name })),
+    ...(Object.keys(UNIVERSES) as Universe[]).map((universe) => ({ value: `u:${universe}`, label: UNIVERSES[universe] })),
+    ...categoryOptions,
   ];
 
   return (
@@ -76,7 +82,7 @@ export function CatalogView({
               </button>
             ))}
           </div>
-          <div role="group" aria-label="Filtrer par catégorie" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 lg:mx-0 lg:flex-wrap lg:px-0">
+          <div role="group" aria-label="Filtrer par univers ou catégorie" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 lg:mx-0 lg:flex-wrap lg:px-0">
             {chips.map((chip) => (
               <button
                 key={chip.value}
