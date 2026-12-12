@@ -5,11 +5,12 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { deleteProduct, reorderProducts, updateProduct } from "@/lib/admin";
 import { STATUS_LABELS, categoryLabel, formatPrice } from "@/lib/catalog";
-import { useProducts } from "@/lib/hooks";
+import { useCategories, useProducts } from "@/lib/hooks";
 import type { Product, ProductStatus } from "@/lib/types";
 
 export default function AdminDashboard() {
   const { products, loading } = useProducts();
+  const { categories } = useCategories();
   const [items, setItems] = useState<Product[]>(products);
   const [error, setError] = useState<string | null>(null);
   const dragIndex = useRef<number | null>(null);
@@ -48,7 +49,10 @@ export default function AdminDashboard() {
             {items.length} produit{items.length > 1 ? "s" : ""}. Glissez-déposez les lignes pour changer l&apos;ordre d&apos;affichage.
           </p>
         </div>
-        <Link href="/admin/produits/nouveau" className="btn-primary">+ Ajouter une création</Link>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/admin/categories" className="btn-outline">Gérer les catégories</Link>
+          <Link href="/admin/produits/nouveau" className="btn-primary">+ Ajouter une création</Link>
+        </div>
       </div>
 
       {error && <p role="alert" className="mt-6 bg-red-50 p-3 text-sm text-red-800">{error}</p>}
@@ -78,7 +82,7 @@ export default function AdminDashboard() {
               <div className="min-w-0 flex-1">
                 <p className="truncate font-serif text-lg">{p.title}</p>
                 <p className="text-xs text-stone">
-                  {p.reference} · {categoryLabel(p.category)} · {formatPrice(p.price)}
+                  {p.reference} · {categoryLabel(p.category, categories)} · {formatPrice(p.price)}
                 </p>
               </div>
 

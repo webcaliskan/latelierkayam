@@ -30,6 +30,7 @@ export function toProduct(id: string, raw: unknown): Product | null {
     dimensions: str(r.dimensions),
     images: rawImages.filter((x): x is string => typeof x === "string"),
     status: STATUSES.includes(r.status as ProductStatus) ? (r.status as ProductStatus) : "available",
+    collection: r.collection === "nos-creations" ? "nos-creations" : "notre-selection",
     featured: r.featured === true,
     unique: r.unique === true,
     order: num(r.order),

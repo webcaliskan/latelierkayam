@@ -25,13 +25,14 @@
 
         "$productId": {
           ".write": "auth != null && root.child('atelier-kayam').child('admins').child(auth.uid).val() === true",
-          ".validate": "newData.hasChildren(['reference', 'title', 'price', 'category', 'status', 'createdAt', 'updatedAt'])",
+          ".validate": "newData.hasChildren(['reference', 'title', 'price', 'category', 'collection', 'status', 'createdAt', 'updatedAt'])",
 
           "reference":   { ".validate": "newData.isString() && newData.val().matches(/^KAY-[0-9]{4,6}$/)" },
           "title":       { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120" },
           "description": { ".validate": "newData.isString() && newData.val().length <= 3000" },
           "price":       { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000" },
-          "category":    { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60" },
+          "category":    { ".validate": "newData.isString() && root.child('atelier-kayam').child('categories').child(newData.val()).exists()" },
+          "collection":  { ".validate": "newData.val() === 'nos-creations' || newData.val() === 'notre-selection'" },
           "materials":   { ".validate": "newData.isString() && newData.val().length <= 300" },
           "dimensions":  { ".validate": "newData.isString() && newData.val().length <= 120" },
           "featured":    { ".validate": "newData.isBoolean()" },
@@ -52,6 +53,15 @@
             ".validate": "newData.isNumber() && newData.val() <= now"
           },
 
+          "$other": { ".validate": false }
+        }
+      },
+
+      "categories": {
+        ".read": true,
+        "$categoryId": {
+          ".write": "auth != null && root.child('atelier-kayam').child('admins').child(auth.uid).val() === true && (!data.exists() || !newData.exists() || newData.child('slug').val() === data.child('slug').val())",
+          ".validate": "!newData.exists() || (newData.hasChildren(['name', 'slug']) && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 60 && newData.child('slug').val() === $categoryId)",
           "$other": { ".validate": false }
         }
       }

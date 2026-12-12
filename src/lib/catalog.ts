@@ -1,4 +1,9 @@
-import type { ProductStatus } from "./types";
+import type { Category, ProductCollection, ProductStatus } from "./types";
+
+export const COLLECTION_LABELS: Record<ProductCollection, string> = {
+  "nos-creations": "Nos créations",
+  "notre-selection": "Notre sélection",
+};
 
 export type Universe = "bijoux" | "accessoires";
 
@@ -18,8 +23,8 @@ export const CATEGORIES: { slug: string; label: string; universe: Universe }[] =
   { slug: "autres-accessoires", label: "Autres accessoires", universe: "accessoires" },
 ];
 
-export function categoryLabel(slug: string): string {
-  return CATEGORIES.find((c) => c.slug === slug)?.label ?? slug;
+export function categoryLabel(id: string, categories: Category[] = []): string {
+  return categories.find((category) => category.id === id)?.name ?? CATEGORIES.find((c) => c.slug === id)?.label ?? id;
 }
 
 export function categoryUniverse(slug: string): Universe | undefined {

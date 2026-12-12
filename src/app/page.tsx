@@ -3,13 +3,13 @@ import { JsonLd } from "@/components/json-ld";
 import { ProductCard } from "@/components/product-card";
 import { UniverseCarousel } from "@/components/universe-carousel";
 import { categoryUniverse } from "@/lib/catalog";
-import { fetchProducts } from "@/lib/products-server";
+import { fetchCategories, fetchProducts } from "@/lib/products-server";
 import { SITE } from "@/lib/site";
 
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const products = await fetchProducts();
+  const [products, categories] = await Promise.all([fetchProducts(), fetchCategories()]);
   const available = products.filter((p) => p.status !== "sold");
   const newest = [...available].sort((a, b) => b.createdAt - a.createdAt).slice(0, 4);
   const favorites = available.filter((p) => p.featured).slice(0, 4);
@@ -59,7 +59,7 @@ export default async function HomePage() {
             élégantes, pensées pour durer et pour vous ressembler. Nos bijoux sont en acier inoxydable.
           </p>
           <div className="mt-9 flex flex-wrap gap-4">
-            <Link href="/catalogue" className="btn-primary">Découvrir nos produits</Link>
+            <Link href="/notre-selection" className="btn-primary">Découvrir notre sélection</Link>
           </div>
         </div>
         <UniverseCarousel universes={universes} />
@@ -72,13 +72,13 @@ export default async function HomePage() {
               <p className="eyebrow">Fraîchement sorties de l&apos;atelier</p>
               <h2 id="nouveautes-title" className="mt-2 text-4xl">Nouveautés</h2>
             </div>
-            <Link href="/catalogue" className="text-sm tracking-widest uppercase underline-offset-8 hover:underline">
+            <Link href="/notre-selection" className="text-sm tracking-widest uppercase underline-offset-8 hover:underline">
               Tout voir
             </Link>
           </div>
           <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-6">
             {newest.map((p) => (
-              <li key={p.id}><ProductCard product={p} /></li>
+              <li key={p.id}><ProductCard product={p} categories={categories} /></li>
             ))}
           </ul>
         </section>
@@ -91,7 +91,7 @@ export default async function HomePage() {
             <h2 id="coups-de-coeur-title" className="mt-2 text-4xl">Coups de cœur</h2>
             <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-6">
               {favorites.map((p) => (
-                <li key={p.id}><ProductCard product={p} /></li>
+                <li key={p.id}><ProductCard product={p} categories={categories} /></li>
               ))}
             </ul>
           </div>

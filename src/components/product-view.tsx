@@ -1,21 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { categoryLabel, formatPrice } from "@/lib/catalog";
-import { useProduct } from "@/lib/hooks";
-import type { Product } from "@/lib/types";
+import { categoryLabel, COLLECTION_LABELS, formatPrice } from "@/lib/catalog";
+import { useCategories, useProduct } from "@/lib/hooks";
+import type { Category, Product } from "@/lib/types";
 import { OrderButton } from "./order-button";
 import { ProductGallery } from "./product-gallery";
 import { StatusBadge } from "./status-badge";
 
-export function ProductView({ initialProduct }: { initialProduct: Product }) {
+export function ProductView({ initialProduct, initialCategories }: { initialProduct: Product; initialCategories: Category[] }) {
   const { product } = useProduct(initialProduct.id, initialProduct);
+  const { categories } = useCategories(initialCategories);
 
   if (!product) {
     return (
       <div className="py-24 text-center">
         <p className="font-serif text-3xl">Cette création n&apos;est plus en ligne.</p>
-        <Link href="/catalogue" className="btn-outline mt-8">Voir les autres produits</Link>
+        <Link href={initialProduct.collection === "nos-creations" ? "/nos-creations" : "/notre-selection"} className="btn-outline mt-8">Voir les autres produits</Link>
       </div>
     );
   }
@@ -31,11 +32,12 @@ export function ProductView({ initialProduct }: { initialProduct: Product }) {
       <ProductGallery images={product.images} title={product.title} />
 
       <div className="animate-fade-up lg:pt-6">
-        <p className="eyebrow">{categoryLabel(product.category)}</p>
+        <p className="eyebrow">{categoryLabel(product.category, categories)}</p>
         <h1 className="mt-3 text-4xl sm:text-5xl">{product.title}</h1>
 
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <p className="text-2xl font-normal">{formatPrice(product.price)}</p>
+          <span className="border border-sand px-2.5 py-1 text-xs">{COLLECTION_LABELS[product.collection]}</span>
           {product.status !== "available" && <StatusBadge status={product.status} />}
           {product.unique && (
             <span className="border border-gold px-2.5 py-1 text-[0.7rem] tracking-widest text-gold-deep uppercase">

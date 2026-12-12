@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { categoryLabel, formatPrice } from "@/lib/catalog";
-import type { Product } from "@/lib/types";
+import { categoryLabel, COLLECTION_LABELS, formatPrice } from "@/lib/catalog";
+import type { Category, Product } from "@/lib/types";
 import { StatusBadge } from "./status-badge";
 
-export function ProductCard({ product, priority = false }: { product: Product; priority?: boolean }) {
+export function ProductCard({ product, categories = [], priority = false }: { product: Product; categories?: Category[]; priority?: boolean }) {
   const cover = product.images[0];
 
   return (
@@ -13,7 +13,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
         {cover ? (
           <Image
             src={cover}
-            alt={`${product.title}, ${categoryLabel(product.category).toLowerCase()} faits main par L'Atelier Kayam`}
+            alt={`${product.title}, ${categoryLabel(product.category, categories).toLowerCase()} faits main par L'Atelier Kayam`}
             fill
             sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
             priority={priority}
@@ -25,6 +25,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
           <div className="flex h-full items-center justify-center font-serif text-xl italic text-stone">Kayam</div>
         )}
         <div className="absolute left-3 top-3 flex flex-wrap gap-2">
+          <span className="bg-ivory/90 px-2.5 py-1 text-[0.7rem]">{COLLECTION_LABELS[product.collection]}</span>
           {product.status !== "available" && <StatusBadge status={product.status} />}
           {product.unique && product.status === "available" && (
             <span className="bg-ivory/90 px-2.5 py-1 text-[0.7rem] tracking-widest uppercase">Pièce unique</span>

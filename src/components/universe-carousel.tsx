@@ -21,7 +21,7 @@ export function UniverseCarousel({ universes }: { universes: UniverseSlide[] }) 
   return (
     <div className="animate-fade-in relative aspect-[4/5] overflow-hidden bg-ink" role="region" aria-roledescription="carrousel" aria-label="Nos univers">
       <Link
-        href={`/catalogue?univers=${universe.slug}`}
+          href="/notre-selection"
         className="group absolute inset-0 block overflow-hidden"
         aria-label={`Découvrir ${universe.label}`}
       >

@@ -9,7 +9,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "migrate:categories": "node scripts/migrate-categories.mjs"
   },
   "dependencies": {
     "aws4fetch": "^1.0.20",

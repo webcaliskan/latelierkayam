@@ -1,9 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CATEGORIES, UNIVERSES, categoryUniverse, type Universe } from "@/lib/catalog";
-import { useProducts } from "@/lib/hooks";
-import type { Product } from "@/lib/types";
+import { useCategories, useProducts } from "@/lib/hooks";
+import type { Category, Product, ProductCollection } from "@/lib/types";
 import { ProductCard } from "./product-card";
 
 type Sort = "selection" | "new" | "price-asc" | "price-desc";
@@ -15,31 +14,39 @@ const SORTS: { value: Sort; label: string }[] = [
   { value: "price-desc", label: "Prix décroissant" },
 ];
 
-// Filter is "all", a universe ("u:bijoux") or a category slug.
-export function CatalogView({ initialProducts, initialFilter }: { initialProducts: Product[]; initialFilter: string }) {
+export function CatalogView({
+  initialProducts,
+  initialCategories,
+  initialFilter,
+  collection,
+}: {
+  initialProducts: Product[];
+  initialCategories: Category[];
+  initialFilter: string;
+  collection: ProductCollection;
+}) {
   const { products } = useProducts(initialProducts);
+  const { categories } = useCategories(initialCategories);
   const [filter, setFilter] = useState(initialFilter);
   const [onlyAvailable, setOnlyAvailable] = useState(false);
   const [sort, setSort] = useState<Sort>("selection");
 
   const visible = useMemo(() => {
     const filtered = products.filter((p) => {
+      if (p.collection !== collection) return false;
       if (onlyAvailable && p.status !== "available") return false;
-      if (filter === "all") return true;
-      if (filter.startsWith("u:")) return categoryUniverse(p.category) === filter.slice(2);
-      return p.category === filter;
+      return filter === "all" || p.category === filter;
     });
     const sorted = [...filtered];
     if (sort === "new") sorted.sort((a, b) => b.createdAt - a.createdAt);
     if (sort === "price-asc") sorted.sort((a, b) => a.price - b.price);
     if (sort === "price-desc") sorted.sort((a, b) => b.price - a.price);
     return sorted;
-  }, [products, filter, onlyAvailable, sort]);
+  }, [products, filter, onlyAvailable, sort, collection]);
 
   const chips: { value: string; label: string }[] = [
     { value: "all", label: "Tout" },
-    ...(Object.keys(UNIVERSES) as Universe[]).map((u) => ({ value: `u:${u}`, label: UNIVERSES[u] })),
-    ...CATEGORIES.map((c) => ({ value: c.slug, label: c.label })),
+    ...categories.map((category) => ({ value: category.id, label: category.name })),
   ];
 
   return (
@@ -92,7 +99,7 @@ export function CatalogView({ initialProducts, initialFilter }: { initialProduct
         <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
           {visible.map((product, index) => (
             <li key={product.id} className="animate-fade-up" style={{ animationDelay: `${Math.min(index, 8) * 50}ms` }}>
-              <ProductCard product={product} priority={index < 4} />
+              <ProductCard product={product} categories={categories} priority={index < 4} />
             </li>
           ))}
         </ul>

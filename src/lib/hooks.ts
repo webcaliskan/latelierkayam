@@ -5,7 +5,28 @@ import { useEffect, useState } from "react";
 import { getDb } from "./firebase";
 import { toProduct, toProducts } from "./products";
 import { DB_ROOT } from "./site";
-import type { Product } from "./types";
+import { toCategories } from "./categories";
+import type { Category, Product } from "./types";
+
+export function useCategories(initial?: Category[]) {
+  const [categories, setCategories] = useState<Category[]>(initial ?? []);
+  const [loading, setLoading] = useState(initial === undefined);
+
+  useEffect(
+    () =>
+      onValue(
+        ref(getDb(), `${DB_ROOT}/categories`),
+        (snap) => {
+          setCategories(toCategories(snap.val()));
+          setLoading(false);
+        },
+        () => setLoading(false),
+      ),
+    [],
+  );
+
+  return { categories, loading };
+}
 
 export function useProducts(initial?: Product[]) {
   const [products, setProducts] = useState<Product[]>(initial ?? []);

@@ -3,10 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { FirebaseError } from "firebase/app";
 import { createProduct, deleteImages, updateProduct, uploadProductImage } from "@/lib/admin";
-import { CATEGORIES, STATUS_LABELS, UNIVERSES, type Universe } from "@/lib/catalog";
+import { mutateCategory } from "@/lib/admin-categories";
+import { useCategories } from "@/lib/hooks";
+import { STATUS_LABELS } from "@/lib/catalog";
 import type { Product, ProductInput, ProductStatus } from "@/lib/types";
 
 const MAX_IMAGES = 8;
@@ -32,17 +34,19 @@ const EMPTY: ProductInput = {
   title: "",
   description: "",
   price: 0,
-  category: CATEGORIES[0].slug,
+  category: "",
   materials: "",
   dimensions: "",
   images: [],
   status: "available",
+  collection: "notre-selection",
   featured: false,
   unique: true,
 };
 
 export function ProductForm({ product }: { product?: Product }) {
   const router = useRouter();
+  const { categories } = useCategories();
   const [values, setValues] = useState<ProductInput>(() =>
     product
       ? {
@@ -54,6 +58,7 @@ export function ProductForm({ product }: { product?: Product }) {
           dimensions: product.dimensions,
           images: product.images,
           status: product.status,
+          collection: product.collection,
           featured: product.featured,
           unique: product.unique,
         }
@@ -63,6 +68,12 @@ export function ProductForm({ product }: { product?: Product }) {
   const [uploading, setUploading] = useState(0);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [addingCategory, setAddingCategory] = useState(false);
+  const [newCategoryName, setNewCategoryName] = useState("");
+
+  useEffect(() => {
+    if (!product && !values.category && categories.length > 0) set("category", categories[0].id);
+  }, [categories, product, values.category]);
 
   const set = <K extends keyof ProductInput>(key: K, value: ProductInput[K]) =>
     setValues((v) => ({ ...v, [key]: value }));
@@ -104,12 +115,25 @@ export function ProductForm({ product }: { product?: Product }) {
     set("images", images);
   };
 
+  const onCreateCategory = async () => {
+    setError(null);
+    try {
+      const category = await mutateCategory({ action: "create", name: newCategoryName });
+      if (category) set("category", category.id);
+      setNewCategoryName("");
+      setAddingCategory(false);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Création de la catégorie impossible.");
+    }
+  };
+
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const price = Number(priceText.replace(",", "."));
     if (!values.title.trim()) return setError("Le nom est obligatoire.");
     if (!Number.isFinite(price) || price < 0 || price > 10000) return setError("Prix invalide.");
-    if (!CATEGORIES.some((category) => category.slug === values.category)) return setError("Choisissez une catégorie valide.");
+    if (!categories.some((category) => category.id === values.category)) return setError("Choisissez une catégorie valide.");
+    if (values.collection !== "nos-creations" && values.collection !== "notre-selection") return setError("Choisissez une collection valide.");
     if (values.images.length > MAX_IMAGES) return setError(`Maximum ${MAX_IMAGES} photos par création.`);
 
     const data: ProductInput = {
@@ -160,14 +184,44 @@ export function ProductForm({ product }: { product?: Product }) {
 
         <div>
           <label htmlFor="category" className="label">Catégorie *</label>
-          <select id="category" className="input" value={values.category} onChange={(e) => set("category", e.target.value)}>
-            {(Object.keys(UNIVERSES) as Universe[]).map((u) => (
-              <optgroup key={u} label={UNIVERSES[u]}>
-                {CATEGORIES.filter((c) => c.universe === u).map((c) => (
-                  <option key={c.slug} value={c.slug}>{c.label}</option>
-                ))}
-              </optgroup>
-            ))}
+          <select
+            id="category"
+            required
+            className="input"
+            value={addingCategory ? "__add-category" : values.category}
+            onChange={(e) => {
+              if (e.target.value === "__add-category") setAddingCategory(true);
+              else {
+                setAddingCategory(false);
+                set("category", e.target.value);
+              }
+            }}
+          >
+            <option value="" disabled>Choisir une catégorie</option>
+            {categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
+            <option value="__add-category">+ Ajouter une catégorie</option>
+          </select>
+          {addingCategory && (
+            <div className="mt-2 flex gap-2">
+              <input
+                aria-label="Nom de la nouvelle catégorie"
+                autoFocus
+                maxLength={60}
+                className="input"
+                placeholder="Nom de la catégorie"
+                value={newCategoryName}
+                onChange={(e) => setNewCategoryName(e.target.value)}
+              />
+              <button type="button" className="btn-outline shrink-0" onClick={() => void onCreateCategory()}>Créer</button>
+            </div>
+          )}
+        </div>
+
+        <div>
+          <label htmlFor="collection" className="label">Collection *</label>
+          <select id="collection" required className="input" value={values.collection} onChange={(e) => set("collection", e.target.value as ProductInput["collection"])}>
+            <option value="nos-creations">Nos créations</option>
+            <option value="notre-selection">Notre sélection</option>
           </select>
         </div>
 

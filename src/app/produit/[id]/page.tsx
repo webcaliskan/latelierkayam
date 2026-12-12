@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
 import { ProductView } from "@/components/product-view";
 import { categoryLabel } from "@/lib/catalog";
-import { fetchProduct } from "@/lib/products-server";
+import { fetchCategories, fetchProduct } from "@/lib/products-server";
 import { SITE } from "@/lib/site";
 import type { ProductStatus } from "@/lib/types";
 
@@ -20,12 +20,12 @@ const AVAILABILITY: Record<ProductStatus, string> = {
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { id } = await params;
-  const product = await fetchProduct(id);
+  const [product, categories] = await Promise.all([fetchProduct(id), fetchCategories()]);
   if (!product) return { title: "Création introuvable", robots: { index: false } };
 
   const description =
     product.description.slice(0, 155) ||
-    `${categoryLabel(product.category)} fait main par L'Atelier Kayam, dans la Loire.`;
+    `${categoryLabel(product.category, categories)} fait main par L'Atelier Kayam, dans la Loire.`;
 
   return {
     title: product.title,
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 export default async function ProductPage({ params }: { params: Params }) {
   const { id } = await params;
-  const product = await fetchProduct(id);
+  const [product, categories] = await Promise.all([fetchProduct(id), fetchCategories()]);
   if (!product) notFound();
 
   const url = `${SITE.url}/produit/${product.id}`;
@@ -58,7 +58,7 @@ export default async function ProductPage({ params }: { params: Params }) {
           description: product.description || undefined,
           image: product.images,
           sku: product.reference,
-          category: categoryLabel(product.category),
+          category: categoryLabel(product.category, categories),
           material: product.materials || undefined,
           brand: { "@type": "Brand", name: SITE.name },
           offers: {
@@ -75,11 +75,13 @@ export default async function ProductPage({ params }: { params: Params }) {
       <nav aria-label="Fil d'Ariane" className="mb-8 text-sm text-stone">
         <Link href="/" className="hover:text-ink">Accueil</Link>
         <span className="mx-2" aria-hidden="true">/</span>
-        <Link href="/catalogue" className="hover:text-ink">Nos produits</Link>
+        <Link href={product.collection === "nos-creations" ? "/nos-creations" : "/notre-selection"} className="hover:text-ink">
+          {product.collection === "nos-creations" ? "Nos créations" : "Notre sélection"}
+        </Link>
         <span className="mx-2" aria-hidden="true">/</span>
         <span aria-current="page" className="text-ink">{product.title}</span>
       </nav>
-      <ProductView initialProduct={product} />
+      <ProductView initialProduct={product} initialCategories={categories} />
     </div>
   );
 }
