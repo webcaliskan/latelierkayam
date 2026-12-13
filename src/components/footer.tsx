@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
-import { InstagramIcon } from "./icons";
+import { InstagramIcon, MailIcon } from "./icons";
 
 export function Footer() {
   return (
@@ -34,14 +34,26 @@ export function Footer() {
           <p className="text-sm leading-relaxed text-stone">
             Toutes les commandes se passent par message privé sur Instagram.
           </p>
-          <a
-            href={SITE.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center gap-2 text-sm hover:text-gold-deep"
-          >
-            <InstagramIcon /> @{SITE.instagramHandle}
-          </a>
+          <ul className="mt-4 space-y-3 text-sm">
+            <li>
+              <a
+                href={SITE.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 hover:text-gold-deep"
+              >
+                <InstagramIcon /> @{SITE.instagramHandle}
+              </a>
+            </li>
+            <li>
+              <a
+                href={`mailto:${SITE.contactEmail}`}
+                className="inline-flex items-center gap-2 hover:text-gold-deep"
+              >
+                <MailIcon /> {SITE.contactEmail}
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
       <p className="border-t border-sand py-5 text-center text-xs text-stone">

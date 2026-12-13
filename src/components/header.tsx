@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { SITE } from "@/lib/site";
-import { InstagramIcon } from "./icons";
+import { InstagramIcon, MailIcon } from "./icons";
 
 const NAV = [
   { href: "/notre-selection", label: "Nos produits" },
@@ -40,6 +40,14 @@ export function Header() {
               {item.label}
             </Link>
           ))}
+          <a
+            href={`mailto:${SITE.contactEmail}`}
+            className="flex items-center gap-2 rounded-full border border-sand px-3 py-2 text-sm transition-colors hover:border-gold-deep hover:text-gold-deep xl:px-4"
+            aria-label={`Nous écrire à ${SITE.contactEmail}`}
+          >
+            <MailIcon className="h-4 w-4" />
+            <span className="hidden xl:inline">{SITE.contactEmail}</span>
+          </a>
           <a
             href={SITE.instagramUrl}
             target="_blank"
@@ -78,6 +86,14 @@ export function Header() {
                 </Link>
               </li>
             ))}
+            <li>
+              <a
+                href={`mailto:${SITE.contactEmail}`}
+                className="flex items-center gap-2 py-3 font-serif text-xl"
+              >
+                <MailIcon /> {SITE.contactEmail}
+              </a>
+            </li>
             <li>
               <a
                 href={SITE.instagramUrl}
